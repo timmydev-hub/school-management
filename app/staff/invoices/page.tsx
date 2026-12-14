@@ -19,9 +19,9 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth-provider';
 import { academicsApi } from '@/lib/api/academics';
 import { invoicesApi } from '@/lib/api/resources';
+import type { InvoiceRow } from '@/lib/api/types';
 import { qk } from '@/lib/query-keys';
 import { formatDate } from '@/lib/format';
-
 const PAGE_SIZE = 20;
 
 export default function InvoicesPage() {
@@ -50,7 +50,7 @@ export default function InvoicesPage() {
   });
 
   const summary = useMemo(() => {
-    const items = invoicesQuery.data?.items ?? [];
+    const items: InvoiceRow[] = invoicesQuery.data?.items ?? [];
     const sum = (fn: (inv: (typeof items)[number]) => boolean) => items.filter(fn).length;
     return {
       total: invoicesQuery.data?.total ?? 0,
@@ -63,7 +63,7 @@ export default function InvoicesPage() {
     };
   }, [invoicesQuery.data]);
 
-  const columns: Array<Column<(typeof invoicesQuery.data.items)[number]>> = useMemo(
+  const columns: Array<Column<InvoiceRow>> = useMemo(
     () => [
       {
         key: 'invoiceNo',

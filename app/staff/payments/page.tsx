@@ -16,7 +16,8 @@ import { LoadingPage } from '@/components/shared/states';
 import { CurrencyDisplay } from '@/components/shared/currency-display';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth-provider';
-import { paymentsApi, type PaymentRow } from '@/lib/api/resources';
+import { paymentsApi } from '@/lib/api';
+import type { PaymentRow } from '@/lib/api/types';
 import { qk } from '@/lib/query-keys';
 import { formatDate, titleCase } from '@/lib/format';
 

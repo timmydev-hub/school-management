@@ -15,8 +15,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/components/auth-provider';
-import { studentsApi, type StudentRow } from '@/lib/api';
-import { invoicesApi, paymentsApi } from '@/lib/api/resources';
+import { studentsApi, paymentsApi } from '@/lib/api';
+import { invoicesApi } from '@/lib/api/resources';
 import type { InvoiceRow } from '@/lib/api/types';
 import { ApiClientError } from '@/lib/api/client';
 import { qk } from '@/lib/query-keys';
@@ -141,7 +141,7 @@ export default function RecordPaymentPage() {
             ) : null}
             {debouncedSearch.trim().length >= 2 && (studentsQuery.data?.items.length ?? 0) > 0 ? (
               <ul className="divide-y rounded-md border">
-                {studentsQuery.data!.items.map((s: StudentRow) => (
+                {studentsQuery.data!.items.map((s) => (
                   <li key={s.id}>
                     <button
                       type="button"

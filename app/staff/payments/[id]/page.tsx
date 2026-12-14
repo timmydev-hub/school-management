@@ -17,7 +17,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/components/auth-provider';
-import { paymentsApi } from '@/lib/api/resources';
+import { paymentsApi } from '@/lib/api';
+import type { AllocationRow, ReversalRow } from '@/lib/api/types';
 import { ApiClientError } from '@/lib/api/client';
 import { qk } from '@/lib/query-keys';
 import { formatDate, formatDateTime, titleCase } from '@/lib/format';
@@ -69,8 +70,8 @@ export default function PaymentDetailPage() {
   }
 
   const payment = paymentQuery.data;
-  const allocations = payment.allocations ?? [];
-  const reversals = reversalsQuery.data ?? [];
+  const allocations: AllocationRow[] = payment.allocations ?? [];
+  const reversals: ReversalRow[] = reversalsQuery.data ?? [];
   const isReversed = payment.status === 'REVERSED';
 
   return (
